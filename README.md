@@ -32,6 +32,16 @@ pytest                           # doit passer avant de commencer
 
 ## Avancement
 - [ ] Étape 0 : dépôt, contrat, versions
-- [ ] A1-A6 : détection
+- [ ] A1 : exploration IBM AML (`python -m src.data.explore ...`)
+- [ ] A2 : graphe PyG + split temporel (`python -m src.data.graph`)
+- [ ] A3 : XGBoost tabulaire vs XGBoost + features de graphe vs GNN
+- [ ] A3b : GNN avec features de graphe (`python -m src.data.graph --graph-features`)
+- [ ] A4 : apprentissage fédéré (`python -m src.detection.federated`)
+- [ ] A5 : VAE + ablation du rééquilibrage (`python -m src.detection.vae_ablation`)
+- [ ] A6 : export des alertes vers B (`python -m src.detection.export_alerts`)
 - [ ] B1-B6 : confiance et audit
 - [ ] Intégration et analyse
+
+## Journal du contrat d'alerte
+- A6 : ajout du champ optionnel `context` (dict : banques, comptes, montants, devises, dates). Jamais le label.
+- A6b : `checkpoints/` (poids FedAvg, commités) + `reports/a6/explain_bundle_fedavg.npz` pour SHAP/IG (voir `docs/EXPLICATION_FEDAVG.md`).

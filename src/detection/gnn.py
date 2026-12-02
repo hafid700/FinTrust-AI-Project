@@ -53,6 +53,16 @@ class EdgeGNN(nn.Module):
         self.cls = nn.Sequential(nn.Linear(2 * hidden + edge_dim, hidden), nn.ReLU(),
                                  nn.Dropout(dropout), nn.Linear(hidden, 1))
 
+    def embed(self, num_nodes: int, edge_index, edge_attr):
+        """Embeddings de noeuds (contexte réseau) après message passing."""
+        src, dst = edge_index
+        deg = torch.stack([torch.bincount(dst, minlength=num_nodes),
+                           torch.bincount(src, minlength=num_nodes)], dim=1).to(edge_attr.dtype)
+        h = F.relu(self.node_in(torch.log1p(deg)))
+        for layer in self.layers:
+            h = layer(h, edge_index, edge_attr)
+        return h
+
     def forward(self, num_nodes: int, edge_index, edge_attr, sel):
         src, dst = edge_index
         deg = torch.stack([torch.bincount(dst, minlength=num_nodes),
@@ -79,10 +89,10 @@ def main() -> None:
     ap.add_argument("--out", default="reports/a3")
     ap.add_argument("--hidden", type=int, default=64)
     ap.add_argument("--layers", type=int, default=2)
-    ap.add_argument("--epochs", type=int, default=60)
-    ap.add_argument("--lr", type=float, default=1e-3)
-    ap.add_argument("--patience", type=int, default=10)
-    ap.add_argument("--eval-every", type=int, default=2)
+    ap.add_argument("--epochs", type=int, default=400)
+    ap.add_argument("--lr", type=float, default=3e-3)
+    ap.add_argument("--patience", type=int, default=8)
+    ap.add_argument("--eval-every", type=int, default=5)
     ap.add_argument("--pos-weight-power", type=float, default=0.5,
                     help="pos_weight = (neg/pos)**power ; 0 = pas de pondération")
     ap.add_argument("--seed", type=int, default=42)
