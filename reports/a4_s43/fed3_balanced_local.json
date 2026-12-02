@@ -1,0 +1,54 @@
+{
+  "model": "fed3_balanced_local",
+  "scenario": "local",
+  "partition": "balanced",
+  "n_clients": 3,
+  "layers": 2,
+  "hidden": 64,
+  "n_params": 49729,
+  "train_time_s": 610.3,
+  "rounds": 40,
+  "local_epochs": 5,
+  "val": {
+    "n": 99988,
+    "n_pos": 1184,
+    "prevalence": 0.011841420970516462,
+    "pr_auc": 0.556799163656438,
+    "lift": 47.02131315513507,
+    "best_f1_oracle": 0.555367422959702,
+    "recall_at_precision_0.5": 0.518581081081081,
+    "threshold": 0.3441133201122284,
+    "f1_at_threshold": 0.555367422959702
+  },
+  "test": {
+    "n": 99997,
+    "n_pos": 2040,
+    "prevalence": 0.02040061201836055,
+    "pr_auc": 0.6582656580117955,
+    "lift": 32.266956374610544,
+    "best_f1_oracle": 0.6059983566146261,
+    "recall_at_precision_0.5": 0.7549019607843137,
+    "threshold": 0.3441133201122284,
+    "f1_at_threshold": 0.601589103291714
+  },
+  "per_client_test": [
+    {
+      "client": 0,
+      "n_test": 43857,
+      "n_pos_test": 619,
+      "pr_auc": 0.4618102173212463
+    },
+    {
+      "client": 1,
+      "n_test": 28351,
+      "n_pos_test": 728,
+      "pr_auc": 0.8219401196175816
+    },
+    {
+      "client": 2,
+      "n_test": 27789,
+      "n_pos_test": 693,
+      "pr_auc": 0.7847216641188982
+    }
+  ]
+}
